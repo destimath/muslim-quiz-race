@@ -13,6 +13,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { AvatarView } from "@/components/game/AvatarView";
 import { StatChip } from "@/components/game/hud";
 import { Mascot } from "@/components/game/Mascot";
+import { MusicToggle } from "@/components/game/Music";
 
 const stagger = {
   hidden: { opacity: 0, y: 12 },
@@ -72,6 +73,7 @@ export default function HomePage() {
           <StatChip emoji="⭐" value={profile?.stars ?? 0} />
           <StatChip emoji="🔥" value={`${profile?.streak ?? 0} hari`} />
         </div>
+        <MusicToggle />
       </motion.div>
 
       {/* Level card */}

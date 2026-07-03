@@ -26,6 +26,17 @@ const withPWA = withPWAInit({
           expiration: { maxEntries: 64, maxAgeSeconds: 30 * 86400 },
         },
       },
+      {
+        // backsound lives in public/noprecache (skipped at install),
+        // cached here after the first play so it works offline too
+        urlPattern: /\/noprecache\/audio\/.*\.mp3$/,
+        handler: "CacheFirst",
+        options: {
+          cacheName: "audio",
+          expiration: { maxEntries: 4, maxAgeSeconds: 90 * 86400 },
+          rangeRequests: true,
+        },
+      },
     ],
   },
 });

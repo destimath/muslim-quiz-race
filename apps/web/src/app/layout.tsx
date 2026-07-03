@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { MusicPlayer } from "@/components/game/Music";
 
 export const metadata: Metadata = {
   title: "Muslim Quiz Race — Belajar Islam Jadi Seru!",
@@ -47,6 +48,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <MusicPlayer />
         <div className="mx-auto min-h-dvh w-full max-w-[480px]">{children}</div>
       </body>
     </html>

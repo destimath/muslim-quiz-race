@@ -7,6 +7,8 @@
     "apps/*"
   ],
   "scripts": {
+    "web": "npm run dev -w @mqr/web",
+    "api": "npm run start:dev -w @mqr/api",
     "dev:web": "npm run dev -w @mqr/web",
     "dev:api": "npm run start:dev -w @mqr/api",
     "build": "npm run build -w @mqr/shared && npm run build -w @mqr/web && npm run build -w @mqr/api",
