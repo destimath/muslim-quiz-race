@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id // Supabase auth user id (sub claim)
+  email          String?
+  username       String
+  avatarKey      String   @default("avatar-boy-1")
+  accessoryKey   String?
+  backgroundKey  String?
+  frameKey       String?
+  xp             Int      @default(0)
+  stars          Int      @default(0)
+  streak         Int      @default(0)
+  lastPlayedDay  String? // yyyy-mm-dd in Asia/Jakarta
+  bestCombo      Int      @default(0)
+  perfectQuizzes Int      @default(0)
+  totalCorrect   Int      @default(0)
+  totalAnswered  Int      @default(0)
+  quizzesPlayed  Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  sessions QuizSession[]
+  badges   UserBadge[]
+  rewards  UserReward[]
+  missions UserMission[]
+}
+
+model World {
+  id      String  @id
+  name    String
+  emoji   String
+  tagline String  @default("")
+  order   Int
+  locked  Boolean @default(false)
+  topics  Topic[]
+}
+
+model Topic {
+  id          String     @id
+  worldId     String
+  name        String
+  emoji       String
+  description String     @default("")
+  world       World      @relation(fields: [worldId], references: [id])
+  questions   Question[]
+
+  @@index([worldId])
+}
+
+model Question {
+  id           String @id
+  topicId      String
+  text         String
+  image        String
+  options      Json // string[4]
+  correctIndex Int
+  explanation  String
+  topic        Topic  @relation(fields: [topicId], references: [id])
+
+  @@index([topicId])
+}
+
+model QuizSession {
+  id          String    @id @default(cuid())
+  userId      String
+  topicId     String
+  questionIds Json // string[] in served order
+  submitted   Boolean   @default(false)
+  score       Int       @default(0)
+  xpEarned    Int       @default(0)
+  starsEarned Int       @default(0)
+  maxCombo    Int       @default(0)
+  heartsLeft  Int       @default(3)
+  createdAt   DateTime  @default(now())
+  submittedAt DateTime?
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@index([userId, submittedAt])
+}
+
+model Badge {
+  id          String      @id
+  name        String
+  emoji       String
+  description String
+  users       UserBadge[]
+}
+
+model UserBadge {
+  userId     String
+  badgeId    String
+  unlockedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+  badge      Badge    @relation(fields: [badgeId], references: [id])
+
+  @@id([userId, badgeId])
+}
+
+model RewardItem {
+  id       String       @id
+  category String // avatar | accessory | background | frame
+  name     String
+  emoji    String
+  price    Int
+  value    String?
+  users    UserReward[]
+}
+
+model UserReward {
+  userId     String
+  itemId     String
+  acquiredAt DateTime   @default(now())
+  user       User       @relation(fields: [userId], references: [id])
+  item       RewardItem @relation(fields: [itemId], references: [id])
+
+  @@id([userId, itemId])
+}
+
+model UserMission {
+  id        String  @id @default(cuid())
+  userId    String
+  missionId String // id from shared MISSION_POOL
+  day       String // yyyy-mm-dd Asia/Jakarta
+  progress  Int     @default(0)
+  claimed   Boolean @default(false)
+  user      User    @relation(fields: [userId], references: [id])
+
+  @@unique([userId, missionId, day])
+  @@index([userId, day])
+}

@@ -1,0 +1,17 @@
+{
+  "name": "muslim-quiz-race",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @mqr/web",
+    "dev:api": "npm run start:dev -w @mqr/api",
+    "build": "npm run build -w @mqr/shared && npm run build -w @mqr/web && npm run build -w @mqr/api",
+    "build:web": "npm run build -w @mqr/shared && npm run build -w @mqr/web",
+    "build:api": "npm run build -w @mqr/shared && npm run build -w @mqr/api",
+    "seed": "npm run seed -w @mqr/api"
+  }
+}

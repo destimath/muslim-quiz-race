@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply font-game text-slate-800 antialiased;
+  background: linear-gradient(180deg, #ecfdf5 0%, #e0f2fe 55%, #ede9fe 100%);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  user-select: none;
+}
+
+/* Quiz screens override to the deep-purple Kahoot vibe */
+body:has([data-screen="quiz"]) {
+  background: linear-gradient(180deg, #4c1d95 0%, #3b1c6e 100%);
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
